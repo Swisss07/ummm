@@ -1,0 +1,88 @@
+import java.util.Scanner;
+
+public class CRC {
+    static String crc(String d, String g) {
+        String a = d + "0".repeat(g.length() - 1);
+        char[] r = a.toCharArray();
+        for (int i = 0; i < d.length(); i++) {
+            if (r[i] == '1') {
+                for (int j = 0; j < g.length(); j++) {
+                    r[i + j] = (char) ('0' + ((r[i + j] - '0') ^ (g.charAt(j) - '0')));
+                }
+            }
+        }
+        return new String(r).substring(r.length - (g.length() - 1));
+    }
+
+    public static void main(String[] args) {
+        Scanner s = new Scanner(System.in);
+        System.out.print("Enter data bits: ");
+        String d = s.next();
+        System.out.print("Enter generator polynomial bits: ");
+        String g = s.next();
+        String r = crc(d, g);
+        String c = d + r;
+        System.out.println("CRC remainder: " + r);
+        System.out.println("Transmitted codeword: " + c);
+        System.out.print("Enter received codeword: ");
+        String v = s.next();
+        String k = crc(v, g);
+        if (k.contains("1")) {
+            System.out.println("Error detected");
+        } else {
+            System.out.println("No error detected");
+        }
+        s.close();
+    }
+}
+
+
+
+
+
+
+import java.util.Scanner;
+
+public class HammingCode {
+    public static void main(String[] args) {
+        Scanner s = new Scanner(System.in);
+        System.out.println("Enter 7-bit hamming code : ");
+        int c = s.nextInt();
+
+        int a = (c / 1) % 10;
+        int b = (c / 10) % 10;
+        int d = (c / 100) % 10;
+        int e = (c / 1000) % 10;
+        int f = (c / 10000) % 10;
+        int g = (c / 100000) % 10;
+        int h = (c / 1000000) % 10;
+
+        int x = a ^ d ^ f ^ h;
+        int y = b ^ d ^ g ^ h;
+        int z = e ^ f ^ g ^ h;
+
+        int p = z * 4 + y * 2 + x;
+
+        if (p == 0) {
+            System.out.println("No error detected.");
+        } else {
+            System.out.println("Error detected at position " + p);
+
+            int m = 1;
+            for (int i = 1; i < p; i++) {
+                m = m * 10;
+            }
+
+            int k = (c / m) % 10;
+            if (k == 0) {
+                c = c + m;
+            } else {
+                c = c - m;
+            }
+
+            System.out.println("Corrected code : " + c);
+        }
+
+        s.close();
+    }
+}
