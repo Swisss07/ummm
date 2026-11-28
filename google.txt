@@ -1,0 +1,34 @@
+import socket
+
+s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+s.bind(("localhost", 6000))
+
+print("UDP server is running...")
+print("Waiting for domain name...")
+
+domain_ip = {
+    "google.com": "142.250.195.14",
+    "example.com": "93.184.216.34",
+    "amazon.com": "205.251.242.103",
+}
+
+while True:
+  data, c = s.recvfrom(1024)
+  n = data.decode()
+  print("Received :", n)
+  i = domain_ip.get(n, "IP address not found")
+  s.sendto(i.encode(), c)
+
+
+
+import socket
+
+s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+a = ("localhost", 6000)
+
+d = input("Enter domain name: ")
+s.sendto(d.encode(), a)
+
+r, a = s.recvfrom(1024)
+print("IP address:", r.decode())
+s.close()
